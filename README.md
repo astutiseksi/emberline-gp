@@ -1,4 +1,7 @@
 # Emberline GP
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/astutiseksi/emberline-gp/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/astutiseksi/emberline-gp/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 
 Entry for make.fun `best-racing-game-20261202-2000` — a complete, original
 top-down arcade racing game that plays offline in a desktop browser from its
@@ -25,9 +28,8 @@ three tracks, wait for the lights, and race.
 - **Feel** — countdown lights, drift smoke and skid marks, off-track dust and
   rumble, speed lines at full throttle, brake-light glow, and a synthesised
   engine, skid and beeps (WebAudio, generated live — no audio files).
-
-HUD: lap counter, live position, race timer, best lap, speed readout, and a
-minimap with every car. Results table with lap times at the finish.
+  HUD: lap counter, live position, race timer, best lap, speed readout, and a
+  minimap with every car. Results table with lap times at the finish.
 
 ## Controls
 
