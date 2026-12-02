@@ -1,0 +1,251 @@
+/* Emberline GP — style.css. One job: the page, the HUD and the menus.
+   The interface stays off the road: HUD boxes sit in the corners, the
+   menus cover the screen only before the race and after it. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14181d;
+  color: #f8f9fa;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#wrap {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+canvas#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  background: #5aa843;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+
+#hud { position: absolute; inset: 0; pointer-events: none; }
+
+.hud-top-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.hud-top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.hud-box {
+  background: rgba(17, 17, 17, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+}
+
+.hud-box .label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #adb5bd;
+  text-transform: uppercase;
+}
+
+.hud-box .big { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.hud-box .med { font-size: 17px; font-weight: 700; line-height: 1.2; }
+
+.speed-box { min-width: 110px; }
+.speed-box .huge { font-size: 44px; font-weight: 800; line-height: 1; }
+
+#message {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(17, 17, 17, 0.85);
+  border: 2px solid #ffd166;
+  color: #ffd166;
+  font-size: 26px;
+  font-weight: 800;
+  padding: 10px 26px;
+  border-radius: 12px;
+}
+
+#paused {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(17, 17, 17, 0.9);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 16px 28px;
+  border-radius: 12px;
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(17, 17, 17, 0.6);
+  padding: 5px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* ---------- Menus ---------- */
+
+#menu, #results {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 14, 17, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+#menu h1, #results h1 {
+  margin: 0;
+  font-size: 54px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+#menu h1 span { color: #ffd166; }
+
+.tagline { margin: 0 0 6px; color: #ced4da; font-size: 15px; text-align: center; }
+
+#menu h2, #results h2 {
+  margin: 8px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd166;
+}
+
+.cards { display: flex; gap: 12px; }
+
+.card {
+  width: 220px;
+  background: #212529;
+  border: 2px solid #495057;
+  border-radius: 12px;
+  color: #f8f9fa;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card:hover { border-color: #adb5bd; }
+.card.selected { border-color: #ffd166; box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.5); }
+
+.card b { font-size: 16px; }
+.card small { color: #adb5bd; font-size: 12px; line-height: 1.35; }
+.card .diff { color: #ffd166; font-size: 14px; }
+
+.card .preview {
+  width: 100%;
+  height: 110px;
+  background: #2f9e44;
+  border-radius: 8px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+
+.stat { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #adb5bd; }
+.stat span { width: 62px; }
+.stat .bar { flex: 1; height: 6px; background: #343a40; border-radius: 3px; overflow: hidden; }
+.stat .bar i { display: block; height: 100%; background: #ffd166; }
+
+.menu-actions { display: flex; gap: 12px; margin-top: 10px; }
+
+button.primary {
+  background: #ffd166;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 34px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+}
+
+button.primary:hover { background: #ffe08a; }
+
+#mute-btn, #change-btn {
+  background: #343a40;
+  color: #f8f9fa;
+  border: 1px solid #495057;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.controls { color: #868e96; font-size: 12px; margin: 4px 0 0; }
+
+/* ---------- Results table ---------- */
+
+#results table {
+  border-collapse: collapse;
+  width: 620px;
+  background: #212529;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#results th, #results td {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 15px;
+}
+
+#results th {
+  background: #343a40;
+  color: #ffd166;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#results tr.you td { background: rgba(255, 209, 102, 0.14); font-weight: 700; }
